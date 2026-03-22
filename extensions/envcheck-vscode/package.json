@@ -90,10 +90,10 @@
     "package": "vsce package --no-dependencies --allow-missing-repository --allow-package-all-secrets"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
+    "@types/node": "^25.5.0",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^3.2.2",
-    "esbuild": "^0.24.2",
+    "esbuild": "^0.27.4",
     "typescript": "^5.7.2"
   }
 }
