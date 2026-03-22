@@ -15,7 +15,7 @@
   "dependencies": {
     "@envcheck/core": "workspace:*",
     "@envcheck/studio": "workspace:*",
-    "commander": "^13.0.0",
+    "commander": "^14.0.3",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
