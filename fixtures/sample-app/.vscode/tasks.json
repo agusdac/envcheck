@@ -1,0 +1,28 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "envcheck: problems (TSV)",
+      "type": "shell",
+      "command": "bun run ../../packages/cli/src/index.ts check --skip-secrets --vscode-problems",
+      "problemMatcher": {
+        "owner": "envcheck",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^([^\\t]+)\\t(\\d+)\\t(\\d+)\\t([^\\t]+)\\t([^\\t]+)\\t(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "code": 5,
+          "message": 6
+        }
+      },
+      "group": "test",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      }
+    }
+  ]
+}

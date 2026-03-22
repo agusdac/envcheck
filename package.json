@@ -1,0 +1,29 @@
+{
+  "name": "envcheck-monorepo",
+  "private": true,
+  "packageManager": "bun@1.1.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "extensions/*",
+    "fixtures/npm-consumer",
+    "fixtures/sample-app"
+  ],
+  "scripts": {
+    "build": "bun run --cwd packages/core build && bun run --cwd packages/cli build",
+    "build:studio": "bun run --cwd apps/studio build",
+    "build:vscode": "bun run --cwd extensions/envcheck-vscode compile",
+    "package:vscode": "bun run --cwd extensions/envcheck-vscode package",
+    "envcheck": "bun run ./packages/cli/src/index.ts",
+    "test": "bun run test:all",
+    "test:all": "bun run test:core && bun run test:cli && bun run test:studio",
+    "test:core": "bun run --cwd packages/core test",
+    "test:cli": "bun run --cwd packages/cli test",
+    "test:studio": "bun run --cwd apps/studio test",
+    "typecheck": "tsc --noEmit -p packages/core/tsconfig.json && tsc --noEmit -p packages/cli/tsconfig.json && bun run --cwd apps/studio typecheck && bun run --cwd extensions/envcheck-vscode check-types",
+    "verify:consumer": "bun run build && bun install && bun run --cwd fixtures/npm-consumer smoke"
+  },
+  "devDependencies": {
+    "bun-types": "^1.3.11"
+  }
+}

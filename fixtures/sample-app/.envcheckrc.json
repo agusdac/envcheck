@@ -1,0 +1,12 @@
+{
+  "ignoreUndocumentedKeys": [
+    "NODE_ENV",
+    "MODE",
+    "DEV",
+    "PROD",
+    "SSR",
+    "BASE_URL",
+    "siteUrl"
+  ],
+  "reportUnused": true
+}

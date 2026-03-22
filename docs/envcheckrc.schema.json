@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://envcheck.dev/schema/envcheckrc.json",
+  "title": "envcheck .envcheckrc.json",
+  "description": "Partial config merged onto defaults. Use envcheck.config.ts for RegExp secretAllowlist and other JS-only options.",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "roots": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Project roots relative to this file’s directory"
+    },
+    "envFiles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Dotenv files relative to each root"
+    },
+    "exampleFile": {
+      "type": "string",
+      "description": "Example contract file (e.g. .env.example)"
+    },
+    "ignorePatterns": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Glob patterns (posix-style) for source/secret discovery"
+    },
+    "secretAllowlist": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Substring allowlist entries for secret scan lines (JSON cannot express RegExp; use TS config for /regex/)"
+    },
+    "secretIgnorePaths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Paths relative to root to skip in secret scan"
+    },
+    "failOn": {
+      "type": "string",
+      "enum": ["error", "warning", "none"],
+      "description": "Exit threshold when CLI omits --fail-on"
+    },
+    "ignoreUndocumentedKeys": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Env keys allowed without .env.example entry"
+    },
+    "reportUnused": {
+      "type": "boolean",
+      "description": "Report keys in example with no code reference"
+    },
+    "reportEmptyEnvValues": {
+      "type": "boolean",
+      "description": "Info when a key has an empty value in .env"
+    },
+    "preferGitTrackedFiles": {
+      "type": "boolean",
+      "description": "Limit scans to git-tracked files when in a repo"
+    },
+    "schemaPath": {
+      "type": "string",
+      "description": "Zod schema module relative to first root"
+    },
+    "configPath": {
+      "type": "string",
+      "description": "Reserved / documentation path for config module"
+    },
+    "baselinePath": {
+      "type": "string",
+      "description": "Baseline suppressions JSON relative to project root"
+    },
+    "showFixHints": {
+      "type": "boolean",
+      "description": "Print “How to fix” block in human CLI output"
+    }
+  }
+}

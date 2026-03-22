@@ -1,0 +1,13 @@
+node_modules
+dist
+.turbo
+*.tsbuildinfo
+.DS_Store
+apps/web/dist
+apps/studio/.output
+apps/studio/.nuxt
+coverage
+.env
+.env.local
+!fixtures/**/.env
+extensions/**/*.vsix

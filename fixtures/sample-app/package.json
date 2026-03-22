@@ -1,0 +1,13 @@
+{
+  "name": "@envcheck/fixture-sample-app",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "scripts": {
+    "check": "bun run ../../packages/cli/src/index.ts check --skip-secrets",
+    "ui": "bun run ../../packages/cli/src/index.ts ui",
+    "init": "bun run ../../packages/cli/src/index.ts init"
+  }
+}

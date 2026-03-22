@@ -1,0 +1,25 @@
+{
+  "name": "@envcheck/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "envcheck": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "bun run src/index.ts",
+    "test": "bun test tests"
+  },
+  "dependencies": {
+    "@envcheck/core": "workspace:*",
+    "@envcheck/studio": "workspace:*",
+    "commander": "^13.0.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "@types/node": "^22.10.0"
+  }
+}

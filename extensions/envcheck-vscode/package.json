@@ -1,0 +1,99 @@
+{
+  "name": "envcheck-vscode",
+  "displayName": "envcheck",
+  "description": "In-editor diagnostics from envcheck (env drift, schema, secrets, usage).",
+  "version": "0.1.0",
+  "publisher": "envcheck",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "env",
+    "dotenv",
+    "environment",
+    "nuxt",
+    "schema",
+    "zod"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/package.json",
+    "workspaceContains:**/.env.example",
+    "workspaceContains:**/env.schema.ts",
+    "onCommand:envcheck.runCheck",
+    "onCommand:envcheck.showOutput"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "envcheck.runCheck",
+        "title": "Envcheck: Run check"
+      },
+      {
+        "command": "envcheck.runCheckWorkspace",
+        "title": "Envcheck: Run check (workspace folder)"
+      },
+      {
+        "command": "envcheck.showOutput",
+        "title": "Envcheck: Show output"
+      }
+    ],
+    "configuration": {
+      "title": "envcheck",
+      "properties": {
+        "envcheck.executable": {
+          "type": "string",
+          "default": "",
+          "description": "CLI command or path. Empty: use bundled monorepo CLI (packages/cli/dist/index.js) when present, otherwise \"envcheck\" on PATH."
+        },
+        "envcheck.checkArgs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments after `check` (e.g. [\"--include-gitignored\"])."
+        },
+        "envcheck.projectRoot": {
+          "type": "string",
+          "default": "",
+          "description": "Project root relative to the workspace folder. Empty: auto-detect from the active file (walk-up markers)."
+        },
+        "envcheck.skipSecrets": {
+          "type": "boolean",
+          "default": true,
+          "description": "Pass --skip-secrets to the CLI (recommended for local edit/save loops)."
+        },
+        "envcheck.runOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run check when an .env* file is saved."
+        },
+        "envcheck.debounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "description": "Debounce delay (ms) before running after save."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.config.js",
+    "watch": "node esbuild.config.js --watch",
+    "check-types": "tsc --noEmit -p tsconfig.json",
+    "vscode:prepublish": "node esbuild.config.js",
+    "package": "vsce package --no-dependencies --allow-missing-repository --allow-package-all-secrets"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.2.2",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "envcheck-fixture-npm-consumer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "envcheck --version && envcheck check --root . --skip-secrets --fail-on error"
+  },
+  "dependencies": {
+    "@envcheck/cli": "workspace:*"
+  }
+}

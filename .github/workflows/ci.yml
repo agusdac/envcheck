@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install and build
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: VS Code extension (compile + VSIX)
+        run: |
+          bun run build:vscode
+          bun run package:vscode
+
+      - name: Tests
+        run: bun run test
+
+      - name: envcheck (fixture)
+        run: node packages/cli/dist/index.js check --root fixtures/sample-app --skip-secrets --fail-on error
+
+      - name: Workspace consumer smoke (linked CLI)
+        run: bun run --cwd fixtures/npm-consumer smoke
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install workspace and build web + studio
+        run: |
+          bun install --frozen-lockfile
+          bun run --cwd apps/web build
+          bun run build:studio

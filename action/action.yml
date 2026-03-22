@@ -1,0 +1,78 @@
+name: Envcheck
+description: Run envcheck CLI (requires @envcheck/cli on npm)
+branding:
+  icon: shield
+  color: green
+
+inputs:
+  working-directory:
+    description: Directory relative to repository root
+    required: false
+    default: "."
+  version:
+    description: npm dist-tag or version of @envcheck/cli
+    required: false
+    default: "0.1.0"
+  config:
+    description: Path to envcheck config file, relative to working-directory unless absolute
+    required: false
+    default: ""
+  skip-secrets:
+    description: If true, pass --skip-secrets
+    required: false
+    default: "false"
+  include-gitignored:
+    description: If true, pass --include-gitignored (secret scan)
+    required: false
+    default: "false"
+  fail-on:
+    description: error | warning | none (omit empty to use config failOn when published CLI supports it)
+    required: false
+    default: "error"
+  sarif-output:
+    description: Relative path under working-directory to write SARIF JSON (secret findings only); empty skips
+    required: false
+    default: ""
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: "22"
+
+    - name: Run envcheck
+      shell: bash
+      run: |
+        set -euo pipefail
+        WD="${{ github.workspace }}/${{ inputs.working-directory }}"
+
+        PKG="@envcheck/cli@${{ inputs.version }}"
+
+        CONFIG_ARG=()
+        if [[ -n "${{ inputs.config }}" ]]; then
+          CFG="${{ inputs.config }}"
+          if [[ "$CFG" = /* ]] || [[ "$CFG" =~ ^[A-Za-z]: ]]; then
+            CONFIG_ARG=(--config "$CFG")
+          else
+            CONFIG_ARG=(--config "$WD/$CFG")
+          fi
+        fi
+
+        FAIL_ON_ARG=(--fail-on "${{ inputs.fail-on }}")
+
+        EXTRA=()
+        if [[ "${{ inputs.skip-secrets }}" == "true" ]]; then
+          EXTRA+=(--skip-secrets)
+        fi
+        if [[ "${{ inputs.include-gitignored }}" == "true" ]]; then
+          EXTRA+=(--include-gitignored)
+        fi
+
+        if [[ -n "${{ inputs.sarif-output }}" ]]; then
+          OUT="$WD/${{ inputs.sarif-output }}"
+          mkdir -p "$(dirname "$OUT")"
+          npx --yes "$PKG" --root "$WD" "${CONFIG_ARG[@]}" "${FAIL_ON_ARG[@]}" "${EXTRA[@]}" --sarif > "$OUT"
+        else
+          npx --yes "$PKG" --root "$WD" "${CONFIG_ARG[@]}" "${FAIL_ON_ARG[@]}" "${EXTRA[@]}"
+        fi
