@@ -1,0 +1,3 @@
+# Monorepos on Windows: hoisted linker avoids broken deps under node_modules/.bun.
+[install]
+linker = "hoisted"
