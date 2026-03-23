@@ -1,6 +1,6 @@
 import path from "node:path";
 import { createError, defineEventHandler, readBody } from "h3";
-import { getExitCode, runCheck, type Report } from "@envcheck/core";
+import { getExitCode, runCheck, type Report } from "@agusdac/envcheck-core";
 import { requireStudioAuth } from "../utils/studioServer";
 import { loadStudioProjectConfig } from "../utils/loadStudio";
 

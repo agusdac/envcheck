@@ -10,8 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - **VS Code / Cursor extension** ([`extensions/envcheck-vscode`](extensions/envcheck-vscode)): run check from the editor, Problems panel diagnostics, grouped **Envcheck** output, debounced on-save for `.env*`, quick fixes to open `env.schema.ts` / `.env.example`. Package with `bun run package:vscode`.
-- **`envcheck ui` / `envcheck studio`:** local Nuxt 4 studio (`@envcheck/studio`) with env / `.env.example` editors, in-browser check, JSON import, theme toggle; CLI spawns studio with token auth and 127.0.0.1 binding.
-- **`@envcheck/core`:** `FIX_HINTS`, `ISSUE_DISPLAY_ORDER`, `writeDotenvFileFromEntries` / `formatDotenvValue`, and public exports for `collectEnvSnapshots`, `readExampleMap`, `exampleKeys`, `unionKeys`, `EnvFileSnapshot`.
+- **`envcheck ui` / `envcheck studio`:** local Nuxt 4 studio (`@agusdac/envcheck-studio`) with env / `.env.example` editors, in-browser check, JSON import, theme toggle; CLI spawns studio with token auth and 127.0.0.1 binding.
+- **`@agusdac/envcheck-core`:** `FIX_HINTS`, `ISSUE_DISPLAY_ORDER`, `writeDotenvFileFromEntries` / `formatDotenvValue`, and public exports for `collectEnvSnapshots`, `readExampleMap`, `exampleKeys`, `unionKeys`, `EnvFileSnapshot`.
 - Baseline suppressions via `.envcheck-baseline.json`, `baselinePath` in config, and CLI flags `--baseline`, `--no-baseline`, `--update-baseline`.
 - GitHub Action inputs: `config`, `include-gitignored`, `sarif-output`.
 - CI matrix on Ubuntu and Windows; separate job to build `apps/web`.
@@ -27,4 +27,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial `@envcheck/core` and `@envcheck/cli`: env drift, usage scan (TS/Vue/Nuxt), secrets, Zod schema, SARIF, composite GitHub Action, local web report viewer.
+- Initial `@agusdac/envcheck-core` and `@agusdac/envcheck-cli`: env drift, usage scan (TS/Vue/Nuxt), secrets, Zod schema, SARIF, composite GitHub Action, local web report viewer.

@@ -128,7 +128,7 @@ flowchart LR
 
 Mechanical steps (build order, replacing `workspace:*`, publish order, tarball checks) live in **[PUBLISHING.md](./PUBLISHING.md)** — that file is the source of truth.
 
-**Versioning:** bump **lockstep semver** across **`@envcheck/core`**, **`@envcheck/cli`**, and **`@envcheck/studio`** for each public release unless you intentionally decouple (not recommended for this repo).
+**Versioning:** bump **lockstep semver** across **`@agusdac/envcheck-core`**, **`@agusdac/envcheck-cli`**, and **`@agusdac/envcheck-studio`** for each public release unless you intentionally decouple (not recommended for this repo).
 
 **Pre-release checklist (maintainer):**
 
@@ -139,7 +139,7 @@ Mechanical steps (build order, replacing `workspace:*`, publish order, tarball c
 5. `bun run verify:consumer`
 6. `npm pack -w packages/core --dry-run` (and cli / studio) to inspect tarballs
 
-**After publish:** smoke `npx @envcheck/cli@<version>`, and pin the GitHub Action to the new version when ready (see [action/README.md](../action/README.md)).
+**After publish:** smoke `npx @agusdac/envcheck-cli@<version>`, and pin the GitHub Action to the new version when ready (see [action/README.md](../action/README.md)).
 
 **Automation (optional later):** [Changesets](https://github.com/changesets/changesets) or [release-please](https://github.com/googleapis/release-please) for versions, changelogs, and tags — see PUBLISHING §8.
 
@@ -150,7 +150,7 @@ Mechanical steps (build order, replacing `workspace:*`, publish order, tarball c
 | Item | Notes |
 |------|--------|
 | Monorepo **cwd** vs project root | Documented in README; [`fixtures/sample-app`](../fixtures/sample-app) is a workspace package—run `cd fixtures/sample-app && bun run check` / `ui` so cwd stays the app. From repo root use `-C`, `--root`, or **`ENV_CHECK_START_DIR`**. |
-| Studio production build | After changing [apps/studio/nuxt.config.ts](../apps/studio/nuxt.config.ts) (e.g. Rollup external for `@envcheck/core`), always **`bun run build:studio`** before relying on the built server. |
+| Studio production build | After changing [apps/studio/nuxt.config.ts](../apps/studio/nuxt.config.ts) (e.g. Rollup external for `@agusdac/envcheck-core`), always **`bun run build:studio`** before relying on the built server. |
 | Secret / rule coverage | Expand patterns and docs over time; keep false-positive guidance in [SECRETS.md](./SECRETS.md). |
 
 ---
@@ -162,7 +162,7 @@ Mechanical steps (build order, replacing `workspace:*`, publish order, tarball c
 | Hosted audit UI | OAuth, accounts, server-side history — Phase 6 “hosted” slice. |
 | VS Code extension | [`extensions/envcheck-vscode`](../extensions/envcheck-vscode): diagnostics + output channel + save debounce + quick open `env.schema.ts` / `.env.example`. Marketplace/Open VSX publish optional. |
 | PR comment bot | Surface findings on pull requests (separate from the composite Action). |
-| Published **studio** deploy story | Tarball includes `.output`; runtime still needs **`@envcheck/core`** resolvable next to the server (see studio `package.json` and Nitro externals). Document “full install” vs “output-only” constraints when publishing. |
+| Published **studio** deploy story | Tarball includes `.output`; runtime still needs **`@agusdac/envcheck-core`** resolvable next to the server (see studio `package.json` and Nitro externals). Document “full install” vs “output-only” constraints when publishing. |
 | `envcheck check --each-workspace` (or similar) | Multi-package monorepo UX; design TBD (config-driven vs convention). |
 
 ---

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { createError } from "h3";
-import { loadConfig, type EnvCheckConfig } from "@envcheck/core";
+import { loadConfig, type EnvCheckConfig } from "@agusdac/envcheck-core";
 import { getStudioRoot } from "./studioServer";
 
 export async function loadStudioProjectConfig(): Promise<{

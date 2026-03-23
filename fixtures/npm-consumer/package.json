@@ -6,6 +6,6 @@
     "smoke": "envcheck --version && envcheck check --root . --skip-secrets --fail-on error"
   },
   "dependencies": {
-    "@envcheck/cli": "workspace:*"
+    "@agusdac/envcheck-cli": "workspace:*"
   }
 }

@@ -1,7 +1,7 @@
 import path from "node:path";
 import type { H3Event } from "h3";
 import { createError, getHeader, getQuery } from "h3";
-import type { EnvCheckConfig } from "@envcheck/core";
+import type { EnvCheckConfig } from "@agusdac/envcheck-core";
 
 export function getStudioRoot(): string | null {
   const r = process.env.ENV_CHECK_STUDIO_ROOT?.trim();

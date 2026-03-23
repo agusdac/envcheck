@@ -22,13 +22,13 @@ import {
   type Issue,
   type IssueCode,
   type Report,
-} from "@envcheck/core";
+} from "@agusdac/envcheck-core";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const pkgPath = path.join(__dirname, "..", "package.json");
 const pkgVersion = fs.existsSync(pkgPath)
   ? ((JSON.parse(fs.readFileSync(pkgPath, "utf8")) as { version?: string })
-      .version ?? "0.0.0")
+    .version ?? "0.0.0")
   : "0.0.0";
 
 const sym = {
@@ -60,9 +60,9 @@ function formatHuman(
   console.log(
     pc.bold(
       `${sym.ok} envcheck ${pc.dim(`v${pkgVersion}`)} — ` +
-        `${e ? pc.red(String(e)) : pc.dim("0")} errors · ` +
-        `${w ? pc.yellow(String(w)) : pc.dim("0")} warnings · ` +
-        `${n ? pc.cyan(String(n)) : pc.dim("0")} infos\n`,
+      `${e ? pc.red(String(e)) : pc.dim("0")} errors · ` +
+      `${w ? pc.yellow(String(w)) : pc.dim("0")} warnings · ` +
+      `${n ? pc.cyan(String(n)) : pc.dim("0")} infos\n`,
     ),
   );
 
@@ -75,10 +75,10 @@ function formatHuman(
     for (const i of list) {
       const rel = i.file
         ? relativizePathWithRoots(
-            options.displayRoots,
-            options.displayFallbackRoot,
-            i.file,
-          )
+          options.displayRoots,
+          options.displayFallbackRoot,
+          i.file,
+        )
         : "";
       const loc =
         i.file && i.line ? `${rel}:${i.line}` : i.file ? rel : "";
@@ -219,8 +219,8 @@ function resolveCliRoot(rootOpt: string | undefined, startDir: string): string {
     console.error(
       pc.red(
         `${sym.error} Could not find a project root from ${startDir}. ` +
-          "Looked for package.json, nuxt.config.(ts|js|mjs), or .env.example there and in parents " +
-          "(stopping at the git work tree when applicable). Pass --root explicitly or use -C/--chdir.",
+        "Looked for package.json, nuxt.config.(ts|js|mjs), or .env.example there and in parents " +
+        "(stopping at the git work tree when applicable). Pass --root explicitly or use -C/--chdir.",
       ),
     );
     process.exit(2);
@@ -237,7 +237,7 @@ function resolveCliRoot(rootOpt: string | undefined, startDir: string): string {
 function resolveStudioDir(): string {
   const req = createRequire(import.meta.url);
   try {
-    return path.dirname(req.resolve("@envcheck/studio/package.json"));
+    return path.dirname(req.resolve("@agusdac/envcheck-studio/package.json"));
   } catch {
     const entryDir = path.dirname(fileURLToPath(import.meta.url));
     const repoRoot = path.resolve(entryDir, "..", "..", "..");
@@ -322,127 +322,127 @@ const checkCmd = program
   )
   .action(async () => {
     try {
-    const opts = checkCmd.opts<{
-      chdir?: string;
-      root?: string;
-      config?: string;
-      json?: boolean;
-      sarif?: boolean;
-      skipSecrets?: boolean;
-      includeGitignored?: boolean;
-      fixExample?: boolean;
-      failOn?: string;
-      baseline?: true | string;
-      noBaseline?: boolean;
-      updateBaseline?: string;
-      vscodeProblems?: boolean;
-      quiet?: boolean;
-      summary?: boolean;
-    }>();
+      const opts = checkCmd.opts<{
+        chdir?: string;
+        root?: string;
+        config?: string;
+        json?: boolean;
+        sarif?: boolean;
+        skipSecrets?: boolean;
+        includeGitignored?: boolean;
+        fixExample?: boolean;
+        failOn?: string;
+        baseline?: true | string;
+        noBaseline?: boolean;
+        updateBaseline?: string;
+        vscodeProblems?: boolean;
+        quiet?: boolean;
+        summary?: boolean;
+      }>();
 
-    const quiet = Boolean(opts.quiet || opts.summary);
+      const quiet = Boolean(opts.quiet || opts.summary);
 
-    const startDir = resolveDetectionStartDir(opts.chdir);
-    const root = resolveCliRoot(opts.root, startDir);
+      const startDir = resolveDetectionStartDir(opts.chdir);
+      const root = resolveCliRoot(opts.root, startDir);
 
-    const configFile = opts.config
-      ? path.isAbsolute(opts.config)
-        ? path.normalize(opts.config)
-        : path.resolve(root, opts.config)
-      : undefined;
+      const configFile = opts.config
+        ? path.isAbsolute(opts.config)
+          ? path.normalize(opts.config)
+          : path.resolve(root, opts.config)
+        : undefined;
 
-    let config;
-    try {
-      config = await loadConfig(root, configFile);
-    } catch (e) {
-      console.error(pc.red(`${sym.error} Config load failed: ${e}`));
-      process.exit(2);
-    }
+      let config;
+      try {
+        config = await loadConfig(root, configFile);
+      } catch (e) {
+        console.error(pc.red(`${sym.error} Config load failed: ${e}`));
+        process.exit(2);
+      }
 
-    const failOn = (opts.failOn ?? config.failOn) as
-      | "error"
-      | "warning"
-      | "none";
-    if (!["error", "warning", "none"].includes(failOn)) {
-      console.error(
-        pc.red(`${sym.error} Invalid fail-on threshold: ${String(failOn)}`),
-      );
-      process.exit(2);
-    }
+      const failOn = (opts.failOn ?? config.failOn) as
+        | "error"
+        | "warning"
+        | "none";
+      if (!["error", "warning", "none"].includes(failOn)) {
+        console.error(
+          pc.red(`${sym.error} Invalid fail-on threshold: ${String(failOn)}`),
+        );
+        process.exit(2);
+      }
 
-    let baselinePath: string | null | undefined;
-    if (opts.noBaseline) {
-      baselinePath = null;
-    } else if (opts.baseline !== undefined) {
-      const f =
-        opts.baseline === true || opts.baseline === ""
-          ? ".envcheck-baseline.json"
-          : opts.baseline;
-      baselinePath = path.resolve(root, f);
-    } else if (config.baselinePath) {
-      baselinePath = path.resolve(root, config.baselinePath);
-    }
+      let baselinePath: string | null | undefined;
+      if (opts.noBaseline) {
+        baselinePath = null;
+      } else if (opts.baseline !== undefined) {
+        const f =
+          opts.baseline === true || opts.baseline === ""
+            ? ".envcheck-baseline.json"
+            : opts.baseline;
+        baselinePath = path.resolve(root, f);
+      } else if (config.baselinePath) {
+        baselinePath = path.resolve(root, config.baselinePath);
+      }
 
-    const report = await runCheck({
-      cwd: root,
-      config,
-      configPath: configFile,
-      skipSecrets: Boolean(opts.skipSecrets),
-      noGitignore: Boolean(opts.includeGitignored),
-      fixExample: Boolean(opts.fixExample),
-      baselinePath,
-      updateBaselinePath: opts.updateBaseline
-        ? path.resolve(root, opts.updateBaseline)
-        : undefined,
-    });
-
-    if (opts.updateBaseline) {
-      const bp = path.resolve(root, opts.updateBaseline);
-      console.log(
-        pc.green(
-          `${sym.ok} Updated baseline: ${path.relative(process.cwd(), bp) || bp}`,
-        ),
-      );
-    }
-
-    const exitCode = getExitCode(report, failOn);
-
-    if (opts.json) {
-      console.log(JSON.stringify(report, null, 2));
-    } else if (opts.sarif) {
-      console.log(JSON.stringify(reportToSarif(report), null, 2));
-    } else if (quiet) {
-      printQuietSummary(report, failOn, exitCode);
-    } else {
-      formatHuman(report, {
-        showFixHints: config.showFixHints,
-        displayRoots: config.roots,
-        displayFallbackRoot: report.root,
+      const report = await runCheck({
+        cwd: root,
+        config,
+        configPath: configFile,
+        skipSecrets: Boolean(opts.skipSecrets),
+        noGitignore: Boolean(opts.includeGitignored),
+        fixExample: Boolean(opts.fixExample),
+        baselinePath,
+        updateBaselinePath: opts.updateBaseline
+          ? path.resolve(root, opts.updateBaseline)
+          : undefined,
       });
-      if (opts.vscodeProblems) {
-        printVscodeProblems(report, config.roots, report.root);
-      }
-    }
 
-    const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-    if (summaryPath && !opts.json && !opts.sarif && !quiet) {
-      const lines = [
-        "## envcheck",
-        "",
-        `Errors: **${report.summary.errors}** · Warnings: **${report.summary.warnings}** · Infos: **${report.summary.infos}**`,
-        "",
-      ];
-      const top = report.issues.slice(0, 30);
-      for (const i of top) {
-        lines.push(`- \`${i.code}\` (${i.severity}): ${i.message}`);
+      if (opts.updateBaseline) {
+        const bp = path.resolve(root, opts.updateBaseline);
+        console.log(
+          pc.green(
+            `${sym.ok} Updated baseline: ${path.relative(process.cwd(), bp) || bp}`,
+          ),
+        );
       }
-      if (report.issues.length > 30) {
-        lines.push(`- _…${report.issues.length - 30} more_`);
-      }
-      fs.appendFileSync(summaryPath, `${lines.join("\n")}\n`, "utf8");
-    }
 
-    process.exit(exitCode);
+      const exitCode = getExitCode(report, failOn);
+
+      if (opts.json) {
+        console.log(JSON.stringify(report, null, 2));
+      } else if (opts.sarif) {
+        console.log(JSON.stringify(reportToSarif(report), null, 2));
+      } else if (quiet) {
+        printQuietSummary(report, failOn, exitCode);
+      } else {
+        formatHuman(report, {
+          showFixHints: config.showFixHints,
+          displayRoots: config.roots,
+          displayFallbackRoot: report.root,
+        });
+        if (opts.vscodeProblems) {
+          printVscodeProblems(report, config.roots, report.root);
+        }
+      }
+
+      const summaryPath = process.env.GITHUB_STEP_SUMMARY;
+      if (summaryPath && !opts.json && !opts.sarif && !quiet) {
+        const lines = [
+          "## envcheck",
+          "",
+          `Errors: **${report.summary.errors}** · Warnings: **${report.summary.warnings}** · Infos: **${report.summary.infos}**`,
+          "",
+        ];
+        const top = report.issues.slice(0, 30);
+        for (const i of top) {
+          lines.push(`- \`${i.code}\` (${i.severity}): ${i.message}`);
+        }
+        if (report.issues.length > 30) {
+          lines.push(`- _…${report.issues.length - 30} more_`);
+        }
+        fs.appendFileSync(summaryPath, `${lines.join("\n")}\n`, "utf8");
+      }
+
+      process.exit(exitCode);
     } catch (e) {
       console.error(pc.red(`${sym.error} ${String(e)}`));
       process.exit(2);
@@ -483,105 +483,105 @@ program
       port?: number;
       open?: boolean;
     }) => {
-    const startDir = resolveDetectionStartDir(uiOpts.chdir);
-    const root = resolveCliRoot(uiOpts.root, startDir);
-    const studioDir = resolveStudioDir();
-    if (!fs.existsSync(path.join(studioDir, "package.json"))) {
-      console.error(
-        pc.red(
-          `${sym.error} Could not find @envcheck/studio at ${studioDir}. Install dependencies from the repository root (bun install).`,
-        ),
+      const startDir = resolveDetectionStartDir(uiOpts.chdir);
+      const root = resolveCliRoot(uiOpts.root, startDir);
+      const studioDir = resolveStudioDir();
+      if (!fs.existsSync(path.join(studioDir, "package.json"))) {
+        console.error(
+          pc.red(
+            `${sym.error} Could not find @agusdac/envcheck-studio at ${studioDir}. Install dependencies from the repository root (bun install).`,
+          ),
+        );
+        process.exit(2);
+      }
+
+      const configFile = uiOpts.config
+        ? path.isAbsolute(uiOpts.config)
+          ? path.normalize(uiOpts.config)
+          : path.resolve(root, uiOpts.config)
+        : undefined;
+
+      const port =
+        typeof uiOpts.port === "number" && Number.isFinite(uiOpts.port)
+          ? uiOpts.port
+          : 8787;
+      const token = randomBytes(24).toString("hex");
+      const builtEntry = path.join(studioDir, ".output", "server", "index.mjs");
+      const useBuilt = fs.existsSync(builtEntry);
+
+      const studioEnv = {
+        ...process.env,
+        ENV_CHECK_STUDIO_ROOT: root,
+        ENV_CHECK_STUDIO_TOKEN: token,
+        HOST: "127.0.0.1",
+        PORT: String(port),
+      };
+      if (configFile) {
+        (studioEnv as Record<string, string>).ENV_CHECK_STUDIO_CONFIG_PATH =
+          configFile;
+      }
+
+      const url = `http://127.0.0.1:${port}/?token=${encodeURIComponent(token)}`;
+
+      const nuxtCli = path.join(
+        studioDir,
+        "node_modules",
+        "nuxt",
+        "bin",
+        "nuxt.mjs",
       );
-      process.exit(2);
-    }
-
-    const configFile = uiOpts.config
-      ? path.isAbsolute(uiOpts.config)
-        ? path.normalize(uiOpts.config)
-        : path.resolve(root, uiOpts.config)
-      : undefined;
-
-    const port =
-      typeof uiOpts.port === "number" && Number.isFinite(uiOpts.port)
-        ? uiOpts.port
-        : 8787;
-    const token = randomBytes(24).toString("hex");
-    const builtEntry = path.join(studioDir, ".output", "server", "index.mjs");
-    const useBuilt = fs.existsSync(builtEntry);
-
-    const studioEnv = {
-      ...process.env,
-      ENV_CHECK_STUDIO_ROOT: root,
-      ENV_CHECK_STUDIO_TOKEN: token,
-      HOST: "127.0.0.1",
-      PORT: String(port),
-    };
-    if (configFile) {
-      (studioEnv as Record<string, string>).ENV_CHECK_STUDIO_CONFIG_PATH =
-        configFile;
-    }
-
-    const url = `http://127.0.0.1:${port}/?token=${encodeURIComponent(token)}`;
-
-    const nuxtCli = path.join(
-      studioDir,
-      "node_modules",
-      "nuxt",
-      "bin",
-      "nuxt.mjs",
-    );
-    const child = useBuilt
-      ? spawn(process.execPath, [builtEntry], {
+      const child = useBuilt
+        ? spawn(process.execPath, [builtEntry], {
           cwd: studioDir,
           env: studioEnv,
           stdio: "inherit",
         })
-      : fs.existsSync(nuxtCli)
-        ? spawn(process.execPath, [nuxtCli, "dev"], {
+        : fs.existsSync(nuxtCli)
+          ? spawn(process.execPath, [nuxtCli, "dev"], {
             cwd: studioDir,
             env: studioEnv,
             stdio: "inherit",
           })
-        : spawn("bun", ["run", "dev"], {
+          : spawn("bun", ["run", "dev"], {
             cwd: studioDir,
             env: studioEnv,
             stdio: "inherit",
           });
 
-    const devMode = useBuilt
-      ? "production build"
-      : fs.existsSync(nuxtCli)
-        ? "dev server (nuxt)"
-        : "dev server (bun)";
-    console.log(pc.green(`${sym.ok} envcheck studio — ${devMode}`));
-    console.log(pc.dim(`  Project: ${root}`));
-    console.log(pc.dim(`  Listening on http://127.0.0.1:${port} (localhost only)`));
-    if (uiOpts.open !== false) {
-      console.log(pc.dim(`  Opening browser…`));
-      setTimeout(() => openBrowser(url), 2000);
-    } else {
-      console.log(pc.dim(`  Open: ${url}`));
-    }
-    console.log(pc.dim("  Press Ctrl+C to stop\n"));
+      const devMode = useBuilt
+        ? "production build"
+        : fs.existsSync(nuxtCli)
+          ? "dev server (nuxt)"
+          : "dev server (bun)";
+      console.log(pc.green(`${sym.ok} envcheck studio — ${devMode}`));
+      console.log(pc.dim(`  Project: ${root}`));
+      console.log(pc.dim(`  Listening on http://127.0.0.1:${port} (localhost only)`));
+      if (uiOpts.open !== false) {
+        console.log(pc.dim(`  Opening browser…`));
+        setTimeout(() => openBrowser(url), 2000);
+      } else {
+        console.log(pc.dim(`  Open: ${url}`));
+      }
+      console.log(pc.dim("  Press Ctrl+C to stop\n"));
 
-    const forward = () => {
-      child.kill("SIGINT");
-    };
-    process.on("SIGINT", forward);
-    process.on("SIGTERM", forward);
+      const forward = () => {
+        child.kill("SIGINT");
+      };
+      process.on("SIGINT", forward);
+      process.on("SIGTERM", forward);
 
-    child.on("exit", (code, signal) => {
-      process.off("SIGINT", forward);
-      process.off("SIGTERM", forward);
-      if (signal === "SIGINT") process.exit(0);
-      process.exit(code ?? 1);
+      child.on("exit", (code, signal) => {
+        process.off("SIGINT", forward);
+        process.off("SIGTERM", forward);
+        if (signal === "SIGINT") process.exit(0);
+        process.exit(code ?? 1);
+      });
+
+      child.on("error", (err) => {
+        console.error(pc.red(`${sym.error} ${String(err)}`));
+        process.exit(2);
+      });
     });
-
-    child.on("error", (err) => {
-      console.error(pc.red(`${sym.error} ${String(err)}`));
-      process.exit(2);
-    });
-  });
 
 program
   .command("init")
@@ -638,7 +638,7 @@ program
     }
     console.log(
       pc.dim(
-        "  Add @envcheck/core as a devDependency so defineConfig resolves in your editor.",
+        "  Add @agusdac/envcheck-core as a devDependency so defineConfig resolves in your editor.",
       ),
     );
   });

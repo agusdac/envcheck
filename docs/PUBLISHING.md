@@ -2,9 +2,9 @@
 
 This monorepo ships three publishable packages:
 
-- [`@envcheck/core`](../packages/core/package.json)
-- [`@envcheck/cli`](../packages/cli/package.json)
-- [`@envcheck/studio`](../apps/studio/package.json) — Nuxt output in `.output/` (build before pack)
+- [`@agusdac/envcheck-core`](../packages/core/package.json)
+- [`@agusdac/envcheck-cli`](../packages/cli/package.json)
+- [`@agusdac/envcheck-studio`](../apps/studio/package.json) — Nuxt output in `.output/` (build before pack)
 
 The root package is **private** and is not published.
 
@@ -35,15 +35,15 @@ Commit the version bumps (and changelog if you maintain one).
 The CLI depends on core and studio via:
 
 ```json
-"@envcheck/core": "workspace:*",
-"@envcheck/studio": "workspace:*"
+"@agusdac/envcheck-core": "workspace:*",
+"@agusdac/envcheck-studio": "workspace:*"
 ```
 
 **npm does not accept `workspace:*` in published packages.** Before publishing, set those dependencies to the **exact versions** you are about to publish, for example:
 
 ```json
-"@envcheck/core": "0.2.0",
-"@envcheck/studio": "0.2.0"
+"@agusdac/envcheck-core": "0.2.0",
+"@agusdac/envcheck-studio": "0.2.0"
 ```
 
 Match these strings to the `version` fields in `packages/core/package.json` and `apps/studio/package.json`.
@@ -54,9 +54,9 @@ After publishing, you can restore `workspace:*` for local development (or keep t
 
 ## 4. Publish order
 
-1. **Publish `@envcheck/core` first** (CLI and studio depend on it).
-2. Publish **`@envcheck/studio`** (CLI depends on it for `envcheck ui`).
-3. Then publish **`@envcheck/cli`**.
+1. **Publish `@agusdac/envcheck-core` first** (CLI and studio depend on it).
+2. Publish **`@agusdac/envcheck-studio`** (CLI depends on it for `envcheck ui`).
+3. Then publish **`@agusdac/envcheck-cli`**.
 
 ## 5. Commands
 
@@ -94,7 +94,7 @@ Use `bun publish` only if you intentionally use Bun’s publish flow; the steps 
 
 ### Minimal consumer install smoke
 
-The repo includes [`fixtures/npm-consumer`](../fixtures/npm-consumer): a workspace package that depends on `@envcheck/cli` via `workspace:*` and runs `envcheck check`. From the monorepo root:
+The repo includes [`fixtures/npm-consumer`](../fixtures/npm-consumer): a workspace package that depends on `@agusdac/envcheck-cli` via `workspace:*` and runs `envcheck check`. From the monorepo root:
 
 ```bash
 bun run verify:consumer
@@ -102,7 +102,7 @@ bun run verify:consumer
 
 That validates the linked CLI **after `build`**. It does not replace publishing checks.
 
-After publishing, use a **separate** empty directory (not this monorepo) with `package.json` containing only `"@envcheck/cli": "0.x.x"`, then `npm install` / `npx envcheck --version`, or install from a tarball:
+After publishing, use a **separate** empty directory (not this monorepo) with `package.json` containing only `"@agusdac/envcheck-cli": "0.x.x"`, then `npm install` / `npx envcheck --version`, or install from a tarball:
 
 ```bash
 npm pack packages/cli --pack-destination /tmp
@@ -113,7 +113,7 @@ npm run smoke
 
 ## 7. GitHub Action consumers
 
-The composite action in [`action/action.yml`](../action/action.yml) runs `npx @envcheck/cli@<version>`. That **only works after** the matching version is published to npm. See also [`action/README.md`](../action/README.md).
+The composite action in [`action/action.yml`](../action/action.yml) runs `npx @agusdac/envcheck-cli@<version>`. That **only works after** the matching version is published to npm. See also [`action/README.md`](../action/README.md).
 
 ## 8. VS Code / Cursor extension (VSIX)
 

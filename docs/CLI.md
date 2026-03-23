@@ -81,9 +81,9 @@ Behavior:
 
 1. Resolves project root.
 2. Lists **root-level** `.env*` files (excludes `.env.example`, `.env.sample`, etc.).
-3. Merges those names with built-in defaults and writes a file that calls `defineConfig` from `@envcheck/core`.
+3. Merges those names with built-in defaults and writes a file that calls `defineConfig` from `@agusdac/envcheck-core`.
 
-You should add `@envcheck/core` as a **devDependency** in the target project so TypeScript and editors resolve the import.
+You should add `@agusdac/envcheck-core` as a **devDependency** in the target project so TypeScript and editors resolve the import.
 
 ## `envcheck ui` / `envcheck studio`
 
@@ -99,7 +99,7 @@ Start the **envcheck studio** (Nuxt 4 + Nitro) against a project: edit env files
 
 **Security:** The studio is meant for **local development**. API routes require the token injected by the CLI. Saving from the UI writes to disk under the resolved project root, only for paths allowed by your envcheck config (`envFiles`, `exampleFile`).
 
-**Implementation note:** The CLI spawns `@envcheck/studio`. If `apps/studio/.output/server/index.mjs` exists (after `bun run build:studio`), that build is used; otherwise `bun run dev` is used in the studio package.
+**Implementation note:** The CLI spawns `@agusdac/envcheck-studio`. If `apps/studio/.output/server/index.mjs` exists (after `bun run build:studio`), that build is used; otherwise `bun run dev` is used in the studio package.
 
 ## `.envcheckrc.json` schema
 
@@ -118,8 +118,8 @@ bun run envcheck -- ui -C fixtures/sample-app --no-open
 bun run envcheck -- check --root fixtures/sample-app
 
 # Auto-detect root from cwd
-cd my-app && npx @envcheck/cli check
+cd my-app && npx @agusdac/envcheck-cli check
 
 # Create config
-npx @envcheck/cli init
+npx @agusdac/envcheck-cli init
 ```

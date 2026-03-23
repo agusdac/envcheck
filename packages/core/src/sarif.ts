@@ -26,7 +26,7 @@ export function reportToSarif(report: Report, toolName = "envcheck"): object {
       tool: {
         driver: {
           name: toolName,
-          informationUri: "https://www.npmjs.com/package/@envcheck/core",
+          informationUri: "https://www.npmjs.com/package/@agusdac/envcheck-core",
           rules: sarifSecretRules(),
         },
       },
@@ -38,16 +38,16 @@ export function reportToSarif(report: Report, toolName = "envcheck"): object {
           level: i.severity === "error" ? "error" : "warning",
           locations: i.file
             ? [
-                {
-                  physicalLocation: {
-                    artifactLocation: { uri: fileUriForSarif(i.file) },
-                    region: {
-                      startLine: i.line ?? 1,
-                      startColumn: i.column ?? 1,
-                    },
+              {
+                physicalLocation: {
+                  artifactLocation: { uri: fileUriForSarif(i.file) },
+                  region: {
+                    startLine: i.line ?? 1,
+                    startColumn: i.column ?? 1,
                   },
                 },
-              ]
+              },
+            ]
             : [],
         })),
     },

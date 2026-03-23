@@ -1,6 +1,6 @@
 # envcheck VS Code / Cursor extension
 
-Runs the [envcheck](https://www.npmjs.com/package/@envcheck/cli) CLI and shows results in the **Problems** panel (diagnostics) and the **Envcheck** output channel—aligned with how issues are grouped in the envcheck studio.
+Runs the [envcheck](https://www.npmjs.com/package/@agusdac/envcheck-cli) CLI and shows results in the **Problems** panel (diagnostics) and the **Envcheck** output channel—aligned with how issues are grouped in the envcheck studio.
 
 ## Features
 
@@ -11,7 +11,7 @@ Runs the [envcheck](https://www.npmjs.com/package/@envcheck/cli) CLI and shows r
 
 ## Requirements
 
-Install the CLI globally or in the project (`@envcheck/cli`), **or** open the envcheck monorepo so the extension can run `packages/cli/dist/index.js` via Node (after `bun run build`).
+Install the CLI globally or in the project (`@agusdac/envcheck-cli`), **or** open the envcheck monorepo so the extension can run `packages/cli/dist/index.js` via Node (after `bun run build`).
 
 Configure **`envcheck.executable`** if the CLI is not on `PATH` (e.g. absolute path to `dist/index.js`).
 

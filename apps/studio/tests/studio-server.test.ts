@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "bun:test";
 import { createEvent } from "h3";
-import { loadConfig } from "@envcheck/core";
+import { loadConfig } from "@agusdac/envcheck-core";
 import { IncomingMessage, ServerResponse } from "node:http";
 import { Socket } from "node:net";
 import path from "node:path";

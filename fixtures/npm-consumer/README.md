@@ -1,8 +1,8 @@
 # Minimal npm consumer (publish smoke test)
 
-Installs `@envcheck/cli` like a downstream app and runs `envcheck`.
+Installs `@agusdac/envcheck-cli` like a downstream app and runs `envcheck`.
 
-This package is a **workspace member** of the monorepo (`workspace:*` → `@envcheck/cli`) so `bun install` at the repo root links the built CLI without publishing.
+This package is a **workspace member** of the monorepo (`workspace:*` → `@agusdac/envcheck-cli`) so `bun install` at the repo root links the built CLI without publishing.
 
 ## Local (monorepo workspace)
 
@@ -19,7 +19,7 @@ bun run verify:consumer
 Replace `dependencies` with a semver range and install from the registry:
 
 ```json
-"@envcheck/cli": "0.2.0"
+"@agusdac/envcheck-cli": "0.2.0"
 ```
 
 ```bash

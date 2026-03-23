@@ -1,5 +1,5 @@
 name: Envcheck
-description: Run envcheck CLI (requires @envcheck/cli on npm)
+description: Run envcheck CLI (requires @agusdac/envcheck-cli on npm)
 branding:
   icon: shield
   color: green
@@ -10,7 +10,7 @@ inputs:
     required: false
     default: "."
   version:
-    description: npm dist-tag or version of @envcheck/cli
+    description: npm dist-tag or version of @agusdac/envcheck-cli
     required: false
     default: "0.1.0"
   config:
@@ -47,7 +47,7 @@ runs:
         set -euo pipefail
         WD="${{ github.workspace }}/${{ inputs.working-directory }}"
 
-        PKG="@envcheck/cli@${{ inputs.version }}"
+        PKG="@agusdac/envcheck-cli@${{ inputs.version }}"
 
         CONFIG_ARG=()
         if [[ -n "${{ inputs.config }}" ]]; then

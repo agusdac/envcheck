@@ -43,7 +43,7 @@ describe("buildEnvCheckConfigTs", () => {
     const src = buildEnvCheckConfigTs({
       envFiles: [".env.production"],
     });
-    expect(src).toContain('from "@envcheck/core"');
+    expect(src).toContain('from "@agusdac/envcheck-core"');
     expect(src).toContain("defineConfig");
     expect(src).toContain(".env.production");
     expect(src).toContain("roots:");

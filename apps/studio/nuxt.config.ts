@@ -3,9 +3,9 @@ import { defineNuxtConfig } from "nuxt/config";
 /** Workspace deps are often inlined; force core to load from node_modules at runtime. */
 function externalEnvCheckCore() {
   return {
-    name: "external-@envcheck/core",
+    name: "external-@agusdac/envcheck-core",
     resolveId(id: string) {
-      if (id === "@envcheck/core" || id.startsWith("@envcheck/core/")) {
+      if (id === "@agusdac/envcheck-core" || id.startsWith("@agusdac/envcheck-core/")) {
         return { id, external: true };
       }
     },
@@ -29,12 +29,12 @@ export default defineNuxtConfig({
       "/**": { cors: false },
     },
     /**
-     * Do not bundle @envcheck/core: it pulls @vue/compiler-sfc, whose CJS build
+     * Do not bundle @agusdac/envcheck-core: it pulls @vue/compiler-sfc, whose CJS build
      * lists many optional template engines. Rollup turns those into static imports
      * and the production server then fails with "Cannot find package '…'".
      */
     externals: {
-      external: ["@envcheck/core"],
+      external: ["@agusdac/envcheck-core"],
     },
     rollupConfig: {
       plugins: [externalEnvCheckCore()],

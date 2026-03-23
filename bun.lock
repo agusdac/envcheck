@@ -8,10 +8,10 @@
       },
     },
     "apps/studio": {
-      "name": "@envcheck/studio",
+      "name": "@agusdac/envcheck-studio",
       "version": "0.1.0",
       "dependencies": {
-        "@envcheck/core": "workspace:*",
+        "@agusdac/envcheck-core": "workspace:*",
         "@vueuse/core": "^14.2.1",
         "nuxt": "4",
         "vue": "^3.5.30",
@@ -44,7 +44,7 @@
     "fixtures/npm-consumer": {
       "name": "envcheck-fixture-npm-consumer",
       "dependencies": {
-        "@envcheck/cli": "workspace:*",
+        "@agusdac/envcheck-cli": "workspace:*",
       },
     },
     "fixtures/sample-app": {
@@ -54,14 +54,14 @@
       },
     },
     "packages/cli": {
-      "name": "@envcheck/cli",
+      "name": "@agusdac/envcheck-cli",
       "version": "0.1.0",
       "bin": {
         "envcheck": "./dist/index.js",
       },
       "dependencies": {
-        "@envcheck/core": "workspace:*",
-        "@envcheck/studio": "workspace:*",
+        "@agusdac/envcheck-core": "workspace:*",
+        "@agusdac/envcheck-studio": "workspace:*",
         "commander": "^13.0.0",
         "picocolors": "^1.1.1",
       },
@@ -71,7 +71,7 @@
       },
     },
     "packages/core": {
-      "name": "@envcheck/core",
+      "name": "@agusdac/envcheck-core",
       "version": "0.1.0",
       "dependencies": {
         "@vue/compiler-sfc": "^3.5.13",
@@ -185,13 +185,13 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.0", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-N10dEJNSsUx41Z6pZsXU8FjPjpBEplgH24sfkmITrBED1/U2Esum9F3lfLrMjKHHjmi557zQn7kR9R+XWXu5Rg=="],
 
-    "@envcheck/cli": ["@envcheck/cli@workspace:packages/cli"],
+    "@agusdac/envcheck-cli": ["@agusdac/envcheck-cli@workspace:packages/cli"],
 
-    "@envcheck/core": ["@envcheck/core@workspace:packages/core"],
+    "@agusdac/envcheck-core": ["@agusdac/envcheck-core@workspace:packages/core"],
 
     "@envcheck/fixture-sample-app": ["@envcheck/fixture-sample-app@workspace:fixtures/sample-app"],
 
-    "@envcheck/studio": ["@envcheck/studio@workspace:apps/studio"],
+    "@agusdac/envcheck-studio": ["@agusdac/envcheck-studio@workspace:apps/studio"],
 
     "@envcheck/web": ["@envcheck/web@workspace:apps/web"],
 

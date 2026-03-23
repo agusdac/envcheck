@@ -50,7 +50,7 @@ export function buildEnvCheckConfigTs(options: InitConfigFileOptions): string {
     .map((k) => `"${k}"`)
     .join(", ");
 
-  return `import { defineConfig, type EnvCheckConfig } from "@envcheck/core";
+  return `import { defineConfig, type EnvCheckConfig } from "@agusdac/envcheck-core";
 
 export default defineConfig({
   roots: ["."],

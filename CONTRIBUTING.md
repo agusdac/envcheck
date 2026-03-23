@@ -25,9 +25,9 @@ bun run build
 
 | Path | Package |
 |------|---------|
-| `packages/core` | `@envcheck/core` — parsers, scanners, `runCheck`, SARIF |
-| `packages/cli` | `@envcheck/cli` — Commander CLI |
-| `apps/studio` | `@envcheck/studio` — Nuxt 4 studio (`envcheck ui`) |
+| `packages/core` | `@agusdac/envcheck-core` — parsers, scanners, `runCheck`, SARIF |
+| `packages/cli` | `@agusdac/envcheck-cli` — Commander CLI |
+| `apps/studio` | `@agusdac/envcheck-studio` — Nuxt 4 studio (`envcheck ui`) |
 | `apps/web` | Static report viewer (Vite) |
 | `extensions/envcheck-vscode` | VS Code / Cursor extension (`bun run build:vscode`, `bun run package:vscode`) |
 | `action/` | Composite GitHub Action |

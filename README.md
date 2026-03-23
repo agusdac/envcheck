@@ -14,7 +14,7 @@ Scaffold config in a project (detects root-level `.env*` files):
 
 ```bash
 bun run envcheck -- init
-# or: npx @envcheck/cli init
+# or: npx @agusdac/envcheck-cli init
 ```
 
 ## Usage and project root
@@ -53,7 +53,7 @@ bun run envcheck -- --root /path/to/your/nuxt-app
 After publishing or with `npx`:
 
 ```bash
-npx @envcheck/cli check --root .
+npx @agusdac/envcheck-cli check --root .
 ```
 
 If you pass `--root some/relative/path` and it does not exist under cwd, the CLI walks **up to parent directories** and retries `path.resolve(ancestor, root)` until a match exists or the filesystem root is reached (helps when you run from a nested folder like `packages/cli` but point at repo-level paths such as `fixtures/sample-app`).
@@ -82,7 +82,7 @@ Auto-detect uses **`process.cwd()`** (or `ENV_CHECK_START_DIR` / `INIT_CWD` / `-
 Create `envcheck.config.ts` (or `.envcheckrc.json`) in the project root. Built-in defaults (what you get when a key is omitted) live in [`packages/core/src/defaultConfig.ts`](packages/core/src/defaultConfig.ts).
 
 ```ts
-import { defineConfig, type EnvCheckConfig } from "@envcheck/core";
+import { defineConfig, type EnvCheckConfig } from "@agusdac/envcheck-core";
 
 export default defineConfig({
   roots: ["."],

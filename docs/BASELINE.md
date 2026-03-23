@@ -53,4 +53,4 @@ envcheck check --update-baseline .envcheck-baseline.json
 envcheck check --baseline .envcheck-baseline.json
 ```
 
-API: `runCheck({ baselinePath, updateBaselinePath, ... })` — see `@envcheck/core`.
+API: `runCheck({ baselinePath, updateBaselinePath, ... })` — see `@agusdac/envcheck-core`.

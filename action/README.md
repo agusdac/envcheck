@@ -1,10 +1,10 @@
 # GitHub Action: envcheck
 
-Composite action that runs [`@envcheck/cli`](../packages/cli) via `npx`.
+Composite action that runs [`@agusdac/envcheck-cli`](../packages/cli) via `npx`.
 
 ## Prerequisites
 
-Publish `@envcheck/cli` to npm (same version as `inputs.version`), or point `version` at a GitHub tarball once supported.
+Publish `@agusdac/envcheck-cli` to npm (same version as `inputs.version`), or point `version` at a GitHub tarball once supported.
 
 ## Usage
 
@@ -76,7 +76,7 @@ Notes:
 | Input | Description |
 |-------|-------------|
 | `working-directory` | Subdirectory of the repo to pass as `--root` (default `.`). |
-| `version` | npm version or dist-tag of `@envcheck/cli`. |
+| `version` | npm version or dist-tag of `@agusdac/envcheck-cli`. |
 | `config` | Config file path; relative to `working-directory` unless absolute. |
 | `skip-secrets` | `true` → `--skip-secrets`. |
 | `include-gitignored` | `true` → `--include-gitignored`. |

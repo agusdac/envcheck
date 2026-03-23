@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import { createError, defineEventHandler, readBody } from "h3";
-import { writeDotenvFileFromEntries } from "@envcheck/core";
+import { writeDotenvFileFromEntries } from "@agusdac/envcheck-core";
 import { requireStudioAuth, assertWritablePath } from "../utils/studioServer";
 import { loadStudioProjectConfig } from "../utils/loadStudio";
 

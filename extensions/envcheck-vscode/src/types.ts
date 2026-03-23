@@ -1,4 +1,4 @@
-/** Mirrors @envcheck/core Report / Issue for JSON parsing. */
+/** Mirrors @agusdac/envcheck-core Report / Issue for JSON parsing. */
 
 export type Severity = "error" | "warning" | "info";
 

@@ -1,6 +1,6 @@
 import path from "node:path";
 import { defineEventHandler } from "h3";
-import { collectEnvSnapshots, readExampleMap } from "@envcheck/core";
+import { collectEnvSnapshots, readExampleMap } from "@agusdac/envcheck-core";
 import { requireStudioAuth, relativeToProject } from "../utils/studioServer";
 import { loadStudioProjectConfig } from "../utils/loadStudio";
 

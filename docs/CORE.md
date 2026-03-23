@@ -1,4 +1,4 @@
-# Core package (`@envcheck/core`) — module logic
+# Core package (`@agusdac/envcheck-core`) — module logic
 
 This document summarizes how the main pieces fit together and what each layer does. Source lives under [`packages/core/src`](../packages/core/src).
 
